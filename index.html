@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درس: الإنصاف في الإسلام - التربية الإسلامية</title>
+    
+    <!-- خطوط جوجل: تجوال (للنصوص والأهداف) وأميري (للقرآن والحديث) -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= المتغيرات والألوان (تم تعديل الألوان لتناسب الدرس) ================= */
+        :root {
+            --primary: #2E7D32; /* أخضر إسلامي يعبر عن العدل */
+            --secondary: #F57C00; /* برتقالي حيوي */
+            --bg-color: #F4F9F4;
+            --text-main: #2C3E50;
+            --white: #ffffff;
+            --bronze: #cd7f32;
+            --silver: #95a5a6;
+            --gold: #f1c40f;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --quran-bg: #E8F5E9;
+            --hadith-bg: #FFF3E0;
+        }
+
+        /* ================= الإعدادات العامة ================= */
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Tajawal', sans-serif; background-color: var(--bg-color); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+        /* ================= الرأس (Header) ================= */
+        header { background: var(--primary); color: var(--white); padding: 0.8rem 2%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 100; }
+        .title-area { font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 800; }
+        .controls-area { display: flex; gap: 1rem; align-items: center; }
+        
+        /* مؤقت الحصة العام */
+        .global-timer { background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold; font-size: clamp(1rem, 2vw, 1.2rem); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: 0.3s; }
+        .global-timer:hover { background: rgba(255,255,255,0.3); }
+        
+        /* زر وضع المعلم */
+        .teacher-toggle { background: var(--secondary); color: var(--white); border: none; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 800; font-family: inherit; cursor: pointer; transition: 0.3s; font-size: clamp(0.9rem, 1.5vw, 1.1rem); }
+        
+        /* ================= منطقة الشرائح ================= */
+        main { flex-grow: 1; padding: 2%; overflow-y: auto; display: flex; justify-content: center; position: relative; scroll-behavior: smooth;}
+        .slide { display: none; width: 100%; max-width: 1200px; background: var(--white); border-radius: 20px; padding: clamp(1.5rem, 4vw, 3rem); box-shadow: 0 10px 30px rgba(0,0,0,0.08); animation: fadeUp 0.5s ease forwards; margin-bottom: 2rem;}
+        .slide.active { display: block; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ================= النصوص والخطوط ================= */
+        h1, h2, h3 { color: var(--primary); text-align: center; margin-bottom: 1.5rem; }
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--primary); font-weight: 900;}
+        h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); border-bottom: 3px dashed var(--secondary); display: inline-block; padding-bottom: 0.5rem; }
+        
+        /* الأهداف بخط عريض جداً */
+        .objectives-list { list-style: none; padding: 0; }
+        .objectives-list li { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 900; color: var(--primary); background: #f0f4f8; margin-bottom: 1rem; padding: 1rem; border-radius: 10px; border-right: 8px solid var(--secondary); display: flex; align-items: center; gap: 10px;}
+        .objectives-list li::before { content: '🎯'; }
+
+        /* النصوص الشرعية */
+        .quran-text { font-family: 'Amiri', serif; font-size: clamp(1.6rem, 4vw, 2.5rem); color: #1b5e20; text-align: center; padding: 2.5rem; background: var(--quran-bg); border-radius: 15px; border: 2px solid var(--primary); line-height: 2.2; margin: 2rem 0; box-shadow: inset 0 0 20px rgba(0,0,0,0.05);}
+        .hadith-text { font-family: 'Amiri', serif; font-size: clamp(1.5rem, 3.5vw, 2.2rem); color: #d35400; text-align: justify; text-align-last: center; padding: 2.5rem; background: var(--hadith-bg); border-radius: 15px; border-right: 8px solid var(--secondary); line-height: 2; margin: 2rem 0; font-weight: bold;}
+
+        /* ================= التخطيط الشبكي ================= */
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media(min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+        .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media(min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+        .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media(min-width: 992px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+        .card { background: var(--bg-color); padding: 1.5rem; border-radius: 15px; text-align: center; transition: 0.3s; border: 1px solid #e0e0e0; }
+        .card:active { transform: scale(0.98); }
+
+        /* ================= الإنفوجرافيك والخرائط الذهنية ================= */
+        .mind-map { display: flex; flex-direction: column; align-items: center; gap: 2rem; margin: 2rem 0; }
+        .mind-map-center { background: var(--primary); color: white; padding: 1.5rem 3rem; border-radius: 50px; font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: bold; box-shadow: 0 10px 20px rgba(46,125,50,0.3); z-index: 2; position: relative;}
+        .mind-map-branches { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; width: 100%; }
+        .branch-node { background: white; border: 3px solid var(--secondary); padding: 1rem 2rem; border-radius: 15px; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: bold; text-align: center; flex: 1; min-width: 200px; cursor: pointer; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.05);}
+        .branch-node:active { background: var(--secondary); color: white; }
+
+        /* ================= مؤقت النشاط المحلي ================= */
+        .local-timer-widget { background: #34495e; color: #ecf0f1; padding: 1rem 2rem; border-radius: 15px; display: inline-flex; align-items: center; gap: 1rem; font-size: 1.5rem; font-weight: bold; margin: 1rem 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2);}
+        .btn-timer { background: var(--success); color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: bold; font-size: 1.2rem;}
+        .btn-timer.stop { background: var(--danger); }
+
+        /* ================= التمايز (الأنشطة) ================= */
+        .standard-box { padding: 1.5rem; border-radius: 15px; margin-bottom: 1.5rem; font-size: 1.2rem; }
+        .st-gold { background: linear-gradient(135deg, #fff9c4, #f1c40f); border: 2px solid #f39c12; }
+        .st-silver { background: linear-gradient(135deg, #f2f3f4, #bdc3c7); border: 2px solid #95a5a6; }
+        .st-bronze { background: linear-gradient(135deg, #fbeee6, #e67e22); border: 2px solid #d35400; }
+
+        .tabs-header { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;}
+        .tab-btn { padding: 0.8rem 2rem; border: none; border-radius: 30px; font-size: 1.2rem; font-weight: bold; font-family: inherit; cursor: pointer; transition: 0.3s; background: #e0e0e0; }
+        .tab-btn.active-gold { background: var(--gold); color: #000; box-shadow: 0 4px 10px rgba(241,196,15,0.4);}
+        .tab-btn.active-silver { background: var(--silver); color: #fff; box-shadow: 0 4px 10px rgba(189,195,199,0.4);}
+        .tab-btn.active-bronze { background: var(--bronze); color: #fff; box-shadow: 0 4px 10px rgba(205,127,50,0.4);}
+        .tab-content { display: none; background: white; padding: 2rem; border-radius: 15px; border: 2px dashed var(--primary); }
+        .tab-content.active { display: block; animation: fadeUp 0.3s; }
+
+        /* ================= العناصر التفاعلية للمعلم ================= */
+        .interactive-btn { background: var(--primary); color: white; border: none; padding: 1rem 2rem; border-radius: 10px; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: bold; cursor: pointer; transition: 0.3s; margin: 0.5rem; font-family: inherit;}
+        .interactive-btn:active { transform: scale(0.95); background: var(--secondary); color: var(--white);}
+        
+        .teacher-note { display: none; background: #d4edda; color: #155724; padding: 1.5rem; border-radius: 10px; margin-top: 1.5rem; border-right: 5px solid #28a745; font-size: 1.2rem; font-weight: bold;}
+        body.teacher-mode .teacher-note { display: block; animation: fadeUp 0.4s; }
+
+        .reveal-box { background: #e9ecef; padding: 1.5rem; border-radius: 10px; text-align: center; cursor: pointer; font-size: 1.3rem; font-weight: bold; transition: 0.3s; border: 2px solid transparent;}
+        .reveal-box.revealed { background: var(--white); border-color: var(--success); color: var(--success); box-shadow: 0 5px 15px rgba(39,174,96,0.2);}
+
+        /* ================= التذييل (Footer) ================= */
+        footer { background: var(--white); padding: 1rem 2%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 -4px 10px rgba(0,0,0,0.05); z-index: 100;}
+        .nav-btn { background: var(--primary); color: white; padding: 0.8rem 2rem; border: none; border-radius: 30px; font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;}
+        .nav-btn:active { background: var(--secondary); color: var(--white);}
+        .progress { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
+
+    </style>
+</head>
+<body>
+
+    <!-- مؤثرات صوتية -->
+    <audio id="snd-slide" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="snd-click" src="https://assets.mixkit.co/active_storage/sfx/2578/2578-preview.mp3"></audio>
+    <audio id="snd-bell" src="https://assets.mixkit.co/active_storage/sfx/2822/2822-preview.mp3"></audio>
+
+    <header>
+        <div class="title-area">الإنصاف في الإسلام - أدنوك</div>
+        <div class="controls-area">
+            <div class="global-timer" onclick="toggleGlobalTimer()" title="اضغط للبدء/الإيقاف">
+                ⏳ الحصة: <span id="global-time">45:00</span>
+            </div>
+            <button class="teacher-toggle" id="mode-btn" onclick="toggleTeacherMode()">وضع الطالب 👤</button>
+        </div>
+    </header>
+
+    <main id="app">
+        
+        <!-- ========================================== -->
+        <!-- ============== الحصة الأولى ============== -->
+        <!-- ========================================== -->
+        
+        <section class="slide">
+            <div style="text-align: center; margin-top: 10vh;">
+                <span style="background: var(--secondary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">الحصة الأولى</span>
+                <h1 style="font-size: clamp(3rem, 7vw, 6rem); margin-top: 2rem;">الإِنْصَافُ فِي الإِسْلَامِ</h1>
+                <p style="font-size: 1.8rem; color: #7f8c8d; margin-top: 1rem;">الدرس الثالث - المادة: التربية الإسلامية</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>ضوابط التعلم الصفي 📜</h2>
+            <div class="grid-3" style="margin-top: 2rem;">
+                <div class="card" style="border-top: 5px solid var(--primary);">
+                    <h3 style="color: var(--primary); font-size: 1.8rem;">🔹 الالتزام</h3>
+                    <p style="font-size: 1.2rem;">بتعليمات المعلم، وإنجاز المهام، والمحافظة على الوقت والنظام.</p>
+                </div>
+                <div class="card" style="border-top: 5px solid var(--secondary);">
+                    <h3 style="color: var(--secondary); font-size: 1.8rem;">🔹 الاحترام</h3>
+                    <p style="font-size: 1.2rem;">التعامل بأدب، والاستماع دون مقاطعة، واحترام آراء الآخرين.</p>
+                </div>
+                <div class="card" style="border-top: 5px solid var(--success);">
+                    <h3 style="color: var(--success); font-size: 1.8rem;">🔹 الإقدام</h3>
+                    <p style="font-size: 1.2rem;">المبادرة بالمشاركة، طرح الأسئلة، والمحاولة دون خوف.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>السطر القرآني 📖</h2>
+            <div class="quran-text">
+                ﴿ وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا ۚ اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَىٰ ﴾
+                <br><span style="font-size: 1.2rem; color: #777;">(سورة المائدة: 8)</span>
+            </div>
+            <div class="teacher-note">
+                💡 <strong>توجيه للمعلم:</strong> اسأل الطلاب: هل يجوز أن نظلم شخصاً لأننا نكرهه؟ (لا يجوز، الإسلام يأمرنا بالعدل والإنصاف حتى مع الأعداء).
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>أهداف الحصة الأولى 🎯</h2>
+            <ul class="objectives-list">
+                <li>أُبَيِّنَ مَفْهومَ الإِنْصافِ.</li>
+                <li>أُوَضِّحَ مَجالاتِ الإِنْصافِ.</li>
+                <li>أَذْكُرَ صُوَرًا للإِنْصافِ في حَياتِنا.</li>
+            </ul>
+        </section>
+
+        <section class="slide">
+            <h2>معايير النجاح (التمايز) 🏆</h2>
+            <div class="st-gold standard-box">
+                <strong>🥇 المستوى الذهبي:</strong> يحلل مفهوم الإنصاف بعمق، يستنتج مجالاته بدقة، ويضرب أمثلة وصوراً واقعية ومبتكرة مع ربطها بالأدلة الشرعية.
+            </div>
+            <div class="st-silver standard-box">
+                <strong>🥈 المستوى الفضي:</strong> يوضح المفهوم بشكل سليم، يعدد مجالات الإنصاف، ويذكر صوراً واضحة للإنصاف من حياته اليومية.
+            </div>
+            <div class="st-bronze standard-box">
+                <strong>🥉 المستوى البرونزي:</strong> يذكر المعنى العام للإنصاف، ويتعرف على بعض مجالاته وصوره الأساسية بمساعدة المعلم.
+            </div>
+        </section>
+
+        <section class="slide" data-timer="180">
+            <h2>التهيئة الحافزة 🎬</h2>
+             <div class="local-timer-widget">
+                الوقت: <span class="local-time">03:00</span>
+                <button class="btn-timer" onclick="startLocalTimer(this, 180)">بدء ▶</button>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="font-size: 1.8rem; font-weight: bold; margin-bottom: 2rem;">تخيل حكماً في مباراة كرة قدم، يعطي ضربات جزاء لفريق واحد فقط لأنه يشجعهم.. ماذا نسمي هذا الفعل؟ وما عكسه؟</p>
+                <div class="grid-2">
+                    <button class="interactive-btn" style="background: var(--danger)" onclick="revealElement(document.getElementById('hook-ans1'), 'الظلم والتحيز ❌')">هذا الفعل يسمى..</button>
+                    <button class="interactive-btn" style="background: var(--success)" onclick="revealElement(document.getElementById('hook-ans2'), 'العدل والإنصاف ✔️')">عكس هذا الفعل هو..</button>
+                </div>
+                <div style="display:flex; justify-content: space-around; margin-top: 1rem; font-size: 1.8rem; font-weight: bold;">
+                    <span id="hook-ans1"></span>
+                    <span id="hook-ans2"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-timer="240">
+            <h2>مفهوم الإِنْصَاف (الهدف 1) 💡</h2>
+            <div class="local-timer-widget">
+                الوقت: <span class="local-time">04:00</span>
+                <button class="btn-timer" onclick="startLocalTimer(this, 240)">بدء ▶</button>
+            </div>
+            
+            <div style="background: var(--bg-color); padding: 3rem; border-radius: 20px; border-right: 10px solid var(--secondary); margin-top: 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+                <p style="font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: bold; line-height: 1.8; text-align: center;">
+                    "أَنْ تُعْطِيَ غَيْرَكَ حَقَّهُ مِثْلَ ما تُحِبُّ أَنْ تَأْخُذَ مِنْهُ حَقَّكَ، دونَ النَّظَرِ إِلى حالِهِ مِنْ قُوَّةٍ وَضَعْفٍ."
+                </p>
+            </div>
+            
+            <div class="teacher-note">
+                💡 <strong>نشاط سريع:</strong> اطلب من الطلاب استخراج الكلمات المفتاحية من التعريف (إعطاء الحق، مثل ما تحب، دون النظر لحاله).
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>مجالات الإنصاف (الهدف 2) 🌐</h2>
+            <p style="text-align: center; font-size: 1.5rem; margin-bottom: 1rem;">الإنصاف يشمل جميع جوانب الحياة (اضغط لاكتشافها):</p>
+            
+            <div class="grid-4">
+                <div class="card" onclick="revealElement(this, '<h3>إنصاف النفس</h3><p>بالابتعاد عن المعاصي والمخدرات وما يضرها.</p>')">
+                    <h3 style="color: var(--text-main);">المجال الأول</h3>(اضغط للفتح)
+                </div>
+                <div class="card" onclick="revealElement(this, '<h3>إنصاف الأهل والأرحام</h3><p>بتحمل المسؤولية وأداء حقوقهم وحفظ كرامتهم.</p>')">
+                    <h3 style="color: var(--text-main);">المجال الثاني</h3>(اضغط للفتح)
+                </div>
+                <div class="card" onclick="revealElement(this, '<h3>إنصاف في العمل</h3><p>بإتقان الأداء، وتقدير الموظفين وإنجازاتهم.</p>')">
+                    <h3 style="color: var(--text-main);">المجال الثالث</h3>(اضغط للفتح)
+                </div>
+                <div class="card" onclick="revealElement(this, '<h3>إنصاف المجتمع</h3><p>بالحفاظ على أمنه وممتلكاته وتقديم المصلحة العامة.</p>')">
+                    <h3 style="color: var(--text-main);">المجال الرابع</h3>(اضغط للفتح)
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-timer="300">
+            <h2>نشاط جماعي: صور الإنصاف 🤝 (الهدف 3)</h2>
+             <div class="local-timer-widget">
+                الوقت: <span class="local-time">05:00</span>
+                <button class="btn-timer" onclick="startLocalTimer(this, 300)">بدء ▶</button>
+            </div>
+            
+            <div class="tabs-header">
+                <button class="tab-btn" onclick="openTab('pics-b', this, 'bronze')">المستوى البرونزي</button>
+                <button class="tab-btn" onclick="openTab('pics-s', this, 'silver')">المستوى الفضي</button>
+                <button class="tab-btn active-gold" onclick="openTab('pics-g', this, 'gold')">المستوى الذهبي</button>
+            </div>
+
+            <div id="pics-b" class="tab-content">
+                <h3 style="color: var(--bronze)">صل الحالة بصورة الإنصاف المناسبة لها:</h3>
+                <div class="reveal-box" onclick="revealElement(this, 'يعالجه بأمانة وإخلاص')">الطبيب مع المريض (اضغط للإجابة)</div>
+                <div class="reveal-box" style="margin-top: 1rem;" onclick="revealElement(this, 'الأمانة في بيع السلع وعدم الغش')">التاجر مع المستهلك (اضغط للإجابة)</div>
+            </div>
+
+            <div id="pics-s" class="tab-content">
+                <h3 style="color: var(--silver)">أكمل الفراغات:</h3>
+                <p style="font-size: 1.5rem;">من صور إنصاف "المحامي مع موكله" أن يدافع عنه بـ ________.</p>
+                <p style="font-size: 1.5rem;">من صور إنصاف "الموظف مع المراجعين" أن يقوم بـ ________.</p>
+                <div class="teacher-note">الإجابات: (بتفانٍ وإخلاص) / (تسهيل معاملاتهم وعدم تعطيلها).</div>
+            </div>
+
+            <div id="pics-g" class="tab-content active">
+                <h3 style="color: var(--gold)">تحليل قصة (التفكير الناقد):</h3>
+                <p style="font-size: 1.3rem; line-height: 1.6;">سُرِق درعٌ في عهد النبي ﷺ، وكاد أهل السارق أن يلصقوا التهمة برجل "يهودي" بريء لتبرئة صاحبهم. فأنزل الله آيات تبرئ اليهودي وتدين المسلم السارق: ﴿وَمَن يَكْسِبْ خَطِيئَةً أَوْ إِثْمًا ثُمَّ يَرْمِ بِهِ بَرِيئًا...﴾.</p>
+                <p style="font-size: 1.5rem; color: var(--danger); font-weight: bold;">ماذا تستنتج من هذه الحادثة العظيمة في تطبيق الإنصاف؟</p>
+                <div class="teacher-note">نستنتج أن الإسلام يوجب الإنصاف والعدل المطلق، حتى لو كان المظلوم من ديانة أخرى، وحتى لو كان الجاني مسلماً. العدل فوق الجميع.</div>
+            </div>
+        </section>
+
+        <section class="slide" data-timer="180">
+            <h2>النشاط الختامي للحصة الأولى 🏁</h2>
+             <div class="local-timer-widget">
+                الوقت: <span class="local-time">03:00</span>
+                <button class="btn-timer" onclick="startLocalTimer(this, 180)">بدء ▶</button>
+            </div>
+            <p style="text-align: center; font-size: 1.8rem; font-weight: bold;">أصدر حكماً سريعاً (يجوز / لا يجوز):</p>
+            
+            <div class="grid-2" style="margin-top: 2rem;">
+                <div class="reveal-box" onclick="checkAnswer(this, false, 'لا يجوز ❌')">أخطأ صديقه سالم معه، فذمّه بين الأصدقاء بما ليس فيه.</div>
+                <div class="reveal-box" onclick="checkAnswer(this, true, 'أحسن فعلاً (جائز) ✔️')">أشادَ بمحاسن المدرّس رغم عدم تفوّقه في مادته.</div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- ============== الحصة الثانية ============== -->
+        <!-- ========================================== -->
+
+        <section class="slide">
+            <div style="text-align: center; margin-top: 10vh;">
+                <span style="background: var(--secondary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">الحصة الثانية</span>
+                <h1 style="font-size: clamp(3rem, 7vw, 6rem); margin-top: 2rem;">الإِنْصَافُ فِي الإِسْلَامِ</h1>
+                <p style="font-size: 1.8rem; color: #7f8c8d; margin-top: 1rem;">الجزء الثاني: الآثار والمعوقات</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>أهداف الحصة الثانية 🎯</h2>
+            <ul class="objectives-list">
+                <li>أُحَدِّدَ آثارَ الإِنْصافِ وَمَخاطِرَ غِيابِهِ.</li>
+                <li>أُوَضِّحَ الأُمورَ الَّتي تُعينُ عَلى الإِنْصافِ.</li>
+                <li>أَسْتَنْتِجَ مُعَوِّقاتِ الإِنْصافِ وَمَوانِعَهُ.</li>
+            </ul>
+        </section>
+
+        <section class="slide" data-timer="180">
+            <h2>نشاط استرجاعي سريع ⏱️</h2>
+             <div class="local-timer-widget">
+                الوقت: <span class="local-time">03:00</span>
+                <button class="btn-timer" onclick="startLocalTimer(this, 180)">بدء ▶</button>
+            </div>
+            <div style="margin-top: 2rem; text-align: center;">
+                <p style="font-size: 1.8rem; font-weight: bold;">قال عمار بن ياسر رضي الله عنه: "ثلاثٌ مَنْ كُنَّ فيهِ فقد استكملَ الإيمان: <span style="color:var(--danger)">إنصافٌ مِنْ نفسِهِ</span>..."</p>
+                <div class="reveal-box" style="margin-top: 2rem;" onclick="revealElement(this, 'لا يكمل الإيمان إلا بالإنصاف 🌟')">ما دلالة هذا القول على أهمية الإنصاف؟ (اضغط للاستنتاج)</div>
+            </div>
+        </section>
+
+        <section class="slide" data-timer="300">
+            <h2>آثار الإنصاف وغيابه (خريطة مقارنة) ⚖️ (الهدف 1)</h2>
+             <div class="local-timer-widget">
+                الوقت: <span class="local-time">05:00</span>
+                <button class="btn-timer" onclick="startLocalTimer(this, 300)">بدء ▶</button>
+            </div>
+            
+            <div class="grid-2">
+                <div style="background: #e8f5e9; padding: 2rem; border-radius: 15px; border-top: 5px solid var(--success);">
+                    <h3 style="color: var(--success);">✅ آثار الإنصاف</h3>
+                    <ul style="font-size: 1.5rem; line-height: 2; list-style: circle; padding-right: 20px;">
+                        <li>انتشار الثقة بين الناس.</li>
+                        <li>حفظ الحقوق وصيانتها.</li>
+                        <li>سمو النفس والشعور بالرضا.</li>
+                        <li>تعزيز استقرار المجتمع وتلاحمه.</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #ffebee; padding: 2rem; border-radius: 15px; border-top: 5px solid var(--danger);">
+                    <h3 style="color: var(--danger);">❌ مخاطر غيابه</h3>
+                    <ul style="font-size: 1.5rem; line-height: 2; list-style: circle; padding-right: 20px;">
+                        <li class="reveal-box" onclick="this.classList.add('revealed')">انعدام الثقة بين الناس</li>
+                        <li class="reveal-box" onclick="this.classList.add('revealed')">النزاع والشقاق</li>
+                        <li class="reveal-box" onclick="this.classList.add('revealed')">ضياع الحقوق</li>
+                        <li class="reveal-box" onclick="this.classList.add('revealed')">تخلف المجتمع وتراجعه</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-timer="360">
+            <h2>نشاط جماعي: ما يعين ويعيق الإنصاف 🛡️ (الهدف 2 و 3)</h2>
+             <div class="local-timer-widget">
+                الوقت: <span class="local-time">06:00</span>
+                <button class="btn-timer" onclick="startLocalTimer(this, 360)">بدء ▶</button>
+            </div>
+            
+            <div class="tabs-header">
+                <button class="tab-btn" onclick="openTab('help-b', this, 'bronze')">برونزي</button>
+                <button class="tab-btn" onclick="openTab('help-s', this, 'silver')">فضي</button>
+                <button class="tab-btn active-gold" onclick="openTab('help-g', this, 'gold')">ذهبي</button>
+            </div>
+
+            <div id="help-b" class="tab-content">
+                <h3 style="color: var(--bronze)">صنف العبارات التالية:</h3>
+                <div class="grid-2">
+                    <div class="reveal-box" onclick="checkAnswer(this, true, 'أحسنت! هذا يعين على الإنصاف ✔️')">التحقق وتحري الصدق قبل الحكم.</div>
+                    <div class="reveal-box" onclick="checkAnswer(this, false, 'احذر! هذا من المعوقات ❌')">التكبر والغرور.</div>
+                    <div class="reveal-box" onclick="checkAnswer(this, false, 'احذر! هذا من المعوقات ❌')">التعصب الأعمى للرأي.</div>
+                    <div class="reveal-box" onclick="checkAnswer(this, true, 'أحسنت! هذا يعين على الإنصاف ✔️')">قبول العذر والاعتذار عن الخطأ.</div>
+                </div>
+            </div>
+
+            <div id="help-s" class="tab-content">
+                <h3 style="color: var(--silver)">تفكير واستنتاج:</h3>
+                <p style="font-size: 1.5rem;">كيف يمكن لـ "الحوار النافع وترك الجدال العقيم" أن يساعدك في أن تكون منصفاً وعادلاً مع زميلك؟</p>
+                <div class="teacher-note">لأن الجدال يؤدي إلى البغضاء والخصام والتمسك بالرأي حتى لو كان خطأ، بينما الحوار الهادئ يجعلك تستمع للآخر وتعطيه حقه.</div>
+            </div>
+
+            <div id="help-g" class="tab-content active">
+                <h3 style="color: var(--gold)">تحليل واستنباط:</h3>
+                <p style="font-size: 1.5rem;">"نسيان الحسنات وعدم الاعتراف بالفضل لأهله" يعتبر من أشد معوقات الإنصاف.</p>
+                <p style="font-size: 1.3rem;">استشهد بآية أو حديث يدل على عكس هذا السلوك (الاعتراف بالفضل لمن أحسن إليك).</p>
+                <div class="teacher-note">مثل قوله تعالى: ﴿وَلَا تَنسَوُا الْفَضْلَ بَيْنَكُمْ﴾، أو حديث: "من لا يشكر الناس لا يشكر الله".</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <h2>الارتباط بالواقع (الهوية الوطنية) 🇦🇪</h2>
+            <div style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_United_Arab_Emirates.svg/2560px-Flag_of_the_United_Arab_Emirates.svg.png') no-repeat center center; background-size: cover; border-radius: 20px; padding: 3rem; color: white;">
+                <h3 style="color: var(--secondary); font-size: 2.5rem; text-shadow: 1px 1px 5px rgba(0,0,0,0.5);">الإنصاف في دولة الإمارات</h3>
+                <p style="font-size: 1.5rem; text-align: center; margin-bottom: 2rem;">تُعد دولة الإمارات نموذجاً عالمياً في تطبيق الإنصاف والعدالة. كيف يتجلى ذلك؟</p>
+                
+                <div class="grid-2">
+                    <div class="reveal-box" style="color: black;" onclick="revealElement(this, 'المحاكم العادلة التي تعطي كل ذي حق حقه دون تمييز.')">في القضاء والقانون ⚖️</div>
+                    <div class="reveal-box" style="color: black;" onclick="revealElement(this, 'احتضان أكثر من 200 جنسية يعيشون بتسامح وحقوق محفوظة.')">في التعايش والتسامح 🌍</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" data-timer="300">
+            <h2>النشاط الختامي (إكمال الخريطة الذهنية) 🏁</h2>
+            <div class="local-timer-widget">
+                الوقت: <span class="local-time">05:00</span>
+                <button class="btn-timer" onclick="startLocalTimer(this, 300)">بدء ▶</button>
+            </div>
+            
+            <div style="background: var(--bg-color); padding: 2rem; border-radius: 15px; margin-top: 1rem;">
+                <h3 style="color: var(--primary);">لخص ما تعلمته عن الإنصاف:</h3>
+                
+                <div class="grid-2" style="margin-top: 2rem; gap: 2rem;">
+                    <div style="border: 2px dashed var(--secondary); padding: 1.5rem; border-radius: 10px;">
+                        <h4 style="font-size: 1.5rem; margin-bottom: 1rem;">من ثمراته:</h4>
+                        <div class="reveal-box" onclick="this.classList.add('revealed')">كسب الأجر ورضا الله</div>
+                        <div class="reveal-box" style="margin-top: 5px" onclick="this.classList.add('revealed')">محبة الناس</div>
+                    </div>
+                    <div style="border: 2px dashed var(--secondary); padding: 1.5rem; border-radius: 10px;">
+                        <h4 style="font-size: 1.5rem; margin-bottom: 1rem;">ما يعين عليه:</h4>
+                        <div class="reveal-box" onclick="this.classList.add('revealed')">التحقق وتحري الصدق</div>
+                        <div class="reveal-box" style="margin-top: 5px" onclick="this.classList.add('revealed')">البعد عن التعصب</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div style="text-align: center; margin-top: 15vh;">
+                <h1 style="font-size: 5rem; color: var(--primary);">تمت الحصة بحمد الله 🌷</h1>
+                <p style="font-size: 2rem; color: var(--text-main); font-weight: bold; margin-top: 1rem;">كونوا دائماً منصفين، فالعدل أساس المُلك.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <button class="nav-btn" onclick="prevSlide()">◀ السابق</button>
+        <div class="progress">شريحة <span id="current-slide-num">1</span> من <span id="total-slides"></span></div>
+        <button class="nav-btn" onclick="nextSlide()">التالي ▶</button>
+    </footer>
+
+    <!-- ======================= JavaScript ======================= -->
+    <script>
+        // إعداد الشرائح
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        document.getElementById('total-slides').innerText = slides.length;
+
+        function showSlide(index) {
+            if (index < 0) index = 0;
+            if (index >= slides.length) index = slides.length - 1;
+            
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentSlide = index;
+            document.getElementById('current-slide-num').innerText = currentSlide + 1;
+            
+            // تشغيل صوت الانتقال
+            if(index > 0) playSound('snd-slide');
+            
+            // تمرير الشاشة للأعلى عند تغيير الشريحة
+            document.getElementById('app').scrollTo(0,0);
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        // وضع المعلم والطالب
+        let isTeacherMode = false;
+        function toggleTeacherMode() {
+            isTeacherMode = !isTeacherMode;
+            const btn = document.getElementById('mode-btn');
+            if(isTeacherMode) {
+                document.body.classList.add('teacher-mode');
+                btn.innerHTML = 'وضع المعلم 👨‍🏫';
+                btn.style.background = 'var(--white)';
+                btn.style.color = 'var(--secondary)';
+            } else {
+                document.body.classList.remove('teacher-mode');
+                btn.innerHTML = 'وضع الطالب 👤';
+                btn.style.background = 'var(--secondary)';
+                btn.style.color = 'var(--white)';
+            }
+            playSound('snd-click');
+        }
+
+        // ================= مؤقت الحصة العام (45 دقيقة) =================
+        let globalTime = 45 * 60; 
+        let globalTimerInt = null;
+        let isGlobalRunning = false;
+
+        function updateGlobalTimer() {
+            let m = Math.floor(globalTime / 60).toString().padStart(2, '0');
+            let s = (globalTime % 60).toString().padStart(2, '0');
+            document.getElementById('global-time').innerText = `${m}:${s}`;
+        }
+
+        function toggleGlobalTimer() {
+            playSound('snd-click');
+            if (isGlobalRunning) {
+                clearInterval(globalTimerInt);
+                isGlobalRunning = false;
+            } else {
+                isGlobalRunning = true;
+                globalTimerInt = setInterval(() => {
+                    if (globalTime > 0) { globalTime--; updateGlobalTimer(); }
+                    else { clearInterval(globalTimerInt); playSound('snd-bell'); alert("انتهى وقت الحصة (45 دقيقة)!"); }
+                }, 1000);
+            }
+        }
+
+        // ================= المؤقتات المحلية (داخل الشرائح) =================
+        let localTimers = {}; 
+        
+        function startLocalTimer(btn, seconds) {
+            playSound('snd-click');
+            const displaySpan = btn.previousElementSibling;
+            
+            if(btn.classList.contains('stop')) {
+                clearInterval(localTimers[btn]);
+                btn.classList.remove('stop');
+                btn.innerHTML = 'استئناف ▶';
+                return;
+            }
+
+            btn.classList.add('stop');
+            btn.innerHTML = 'إيقاف ⏸';
+            
+            let currentSecs = seconds;
+            if(displaySpan.dataset.timeLeft) {
+                currentSecs = parseInt(displaySpan.dataset.timeLeft);
+            }
+
+            localTimers[btn] = setInterval(() => {
+                if (currentSecs > 0) {
+                    currentSecs--;
+                    displaySpan.dataset.timeLeft = currentSecs;
+                    let m = Math.floor(currentSecs / 60).toString().padStart(2, '0');
+                    let s = (currentSecs % 60).toString().padStart(2, '0');
+                    displaySpan.innerText = `${m}:${s}`;
+                    if(currentSecs <= 10) displaySpan.style.color = 'var(--danger)'; 
+                } else {
+                    clearInterval(localTimers[btn]);
+                    btn.style.display = 'none';
+                    displaySpan.innerText = "انتهى الوقت!";
+                    displaySpan.style.color = 'var(--danger)';
+                    playSound('snd-bell');
+                }
+            }, 1000);
+        }
+
+        // ================= التفاعلات =================
+        function revealElement(el, text) {
+            if(!el.classList.contains('revealed')) {
+                playSound('snd-click');
+                el.innerHTML = text;
+                el.classList.add('revealed');
+            }
+        }
+
+        function checkAnswer(el, isCorrect, msg) {
+            if(!el.classList.contains('revealed')) {
+                el.innerHTML = msg;
+                el.classList.add('revealed');
+                if(isCorrect) {
+                    el.style.borderColor = 'var(--success)';
+                    el.style.color = 'var(--success)';
+                    playSound('snd-click');
+                } else {
+                    el.style.borderColor = 'var(--danger)';
+                    el.style.color = 'var(--danger)';
+                    el.style.background = '#fdeded';
+                }
+            }
+        }
+
+        // ================= نظام التبويبات =================
+        function openTab(tabId, btn, level) {
+            playSound('snd-click');
+            const container = btn.parentElement.parentElement;
+            
+            container.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            container.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active-gold', 'active-silver', 'active-bronze');
+            });
+
+            container.querySelector(`#${tabId}`).classList.add('active');
+            btn.classList.add(`active-${level}`);
+        }
+
+        // ================= مشغل الصوت =================
+        function playSound(id) {
+            const audio = document.getElementById(id);
+            if(audio) {
+                audio.currentTime = 0;
+                audio.play().catch(e => console.log("الصوت مقفل لحين التفاعل."));
+            }
+        }
+
+        // دعم لوحة المفاتيح
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowLeft') nextSlide();
+            if(e.key === 'ArrowRight') prevSlide();
+        });
+
+        // تهيئة
+        showSlide(0);
+
+    </script>
+</body>
+</html>
